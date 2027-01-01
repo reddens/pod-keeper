@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keeper-settings
+  namespace: pod-keeper
+spec:
+  replicas: 3
+  selector: 
+    matchLabels:
+      app: keeper-web
+  template: 
+    metadata: 
+      labels: 
+        app: keeper-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports: 
+            - containerPort: 80
